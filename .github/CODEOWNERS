@@ -1,0 +1,2 @@
+# Lockfile commit SHAs are the action code that actually runs.
+/.github/workflows/actions.lock @komapotter
