@@ -1,5 +1,10 @@
 # Changelog
 
+## [v0.5.5](https://github.com/komapotter/gh-aipr/compare/v0.5.4...v0.5.5) - 2026-11-29
+
+- actions.lock を導入する by @komapotter in https://github.com/komapotter/gh-aipr/pull/40
+- Bump Songmu/tagpr from 1.20.3 to 1.22.0 by @dependabot[bot] in https://github.com/komapotter/gh-aipr/pull/42
+
 ## [v0.5.4](https://github.com/komapotter/gh-aipr/compare/v0.5.3...v0.5.4) - 2026-11-28
 
 - OpenAIのデフォルトモデルをgpt-6-lunaへ移行 by @komapotter in https://github.com/komapotter/gh-aipr/pull/33
