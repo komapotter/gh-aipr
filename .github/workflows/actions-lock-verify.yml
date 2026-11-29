@@ -1,0 +1,33 @@
+# Verifies .github/workflows/actions.lock without any uses: actions.
+# A broken lockfile must not turn this workflow into startup_failure.
+name: actions-lock-verify
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GIT_TERMINAL_PROMPT: "0"
+    steps:
+      - name: Checkout
+        run: |
+          set -euo pipefail
+          git init
+          git remote add origin "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}.git"
+          auth="$(printf 'x-access-token:%s' "${GH_TOKEN}" | openssl base64 -A)"
+          git -c http.extraheader="AUTHORIZATION: basic ${auth}" \
+            fetch --depth=1 origin "${GITHUB_SHA}"
+          git checkout --force --detach FETCH_HEAD
+      - name: Install gh-actions-lock
+        run: gh extension install github/gh-actions-lock --pin v0.5.1
+      - name: Verify lockfile
+        run: gh actions-lock --verify
